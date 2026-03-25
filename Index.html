@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asusu - Michelin 5 Star Menu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fff5f6;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        /* THANH ĐIỀU HƯỚNG PHÍA TRÊN (TOP NAV) */
+        header {
+            background-color: #8b0000; 
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            color: #ffb6c1;
+            font-size: 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover {
+            background-color: #dc143c; 
+            color: #fff;
+        }
+
+        /* CONTAINER CHÍNH */
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #8b0000;
+            font-size: 35px;
+            margin: 40px 0 30px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #dc143c;
+            margin: 10px auto;
+        }
+
+        /* GRID LAYOUT */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #ffe4e1;
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+            border-color: #dc143c;
+        }
+
+        .img-box {
+            width: 100%;
+            height: 220px;
+            background-color: #ffeef0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #dc143c;
+            font-weight: bold;
+            border-bottom: 2px solid #fdf5f6;
+            overflow: hidden;
+        }
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            display: block; 
+        }
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            color: #8b0000;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #dc143c;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* FORM ĐẶT HÀNG*/
+        .order-form {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 60px;
+            border: 2px solid #ffb6c1; 
+            box-shadow: 0 10px 30px rgba(220, 20, 60, 0.1);
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #8b0000; }
+
+        input[type="text"], input[type="tel"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ffb6c1;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        input:focus { border-color: #dc143c; box-shadow: 0 0 5px rgba(220, 20, 60, 0.2); }
+
+        .item-select-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            background: #fffafa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .select-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .select-item input[type="number"] {
+            width: 50px;
+            padding: 5px;
+            border: 1px solid #ffb6c1;
+        }
+
+        .btn-order {
+            background-color: #dc143c; 
+            color: white;
+            border: none;
+            padding: 18px;
+            width: 100%;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn-order:hover {
+            background-color: #8b0000;
+            letter-spacing: 1px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">Asusu ♨️</div>
+            <ul class="nav-links">
+                <li><a href="#food">Món Ăn</a></li>
+                <li><a href="#drinks">Thức Uống</a></li>
+                <li><a href="#order">Đặt Món</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        
+        <section id="food">
+            <h2 class="section-title">🍽️ Món Ăn Tinh Hoa</h2>
+            <div class="menu-grid">
+                <div class="card"><div class="img-box"><img src="https://i.pinimg.com/1200x/26/37/5f/26375f4a5052f5c58121e8c38024bc6f.jpg" alt="Bún bò"></div><div class="card-body"><h3 class="card-title">Bún bò</h3><p class="price">35.000 VND</p></div></div>
+                <div class="card"><div class="img-box"><img src="https://i.pinimg.com/1200x/05/08/22/0508226df92f4142601a8b640171ea3d.jpg" alt="Bánh xèo"></div><div class="card-body"><h3 class="card-title">Bánh xèo</h3><p class="price">25.000 VDN</p></div></div>
+                <div class="card"><div class="img-box"><img src="https://i.pinimg.com/1200x/9b/54/59/9b5459ef9b155275fe84e4e94fbe6102.jpg" alt="Bánh canh cá lóc"></div><div class="card-body"><h3 class="card-title">Bánh canh cá lóc</h3><p class="price">35.000 VND</p></div></div>
+                <div class="card"><div class="img-box"><img src="https://i.pinimg.com/1200x/8f/e5/2f/8fe52fe6485e502ea5b98177a1f40e0c.jpg" alt="Ramen"></div><div class="card-body"><h3 class="card-title">Ramen</h3><p class="price">46.000 VND</p></div></div>
+                <div class="card"><div class="img-box"><img src="https://i.pinimg.com/1200x/73/52/e2/7352e229e337ff92ff71041e60811cec.jpg" alt="Udon bò hầm"></div><div class="card-body"><h3 class="card-title">Udon bò hầm</h3><p class="price">50.000 VND</p></div></div>
+                <div class="card"><div class="img-box"><img src="https://i.pinimg.com/736x/9d/51/c3/9d51c32cccb77dcf89cc2fb11aa20a17.jpg" alt="Cơm tấm sườn bì chả"></div><div class="card-body"><h3 class="card-title">Cơm tấm sườn bì chả</h3><p class="price">30.000 VND</p></div></div>
+            </div>
+        </section>
+
+        <section id="drinks">
+            <h2 class="section-title">🍷 Thức Uống Thượng Hạng</h2>
+            <div class="menu-grid">
+                <div class="card"><div class="img-box"><img src="https://i.pinimg.com/736x/83/dc/13/83dc13132b07cf8b36624f0f90924816.jpg" alt="Trà tắc"></div><div class="card-body"><h3 class="card-title">Trà tắc</h3><p class="price">10.000 VND</p></div></div>
+                <div class="card"><div class="img-box"><img src="https://i.pinimg.com/736x/f8/79/6b/f8796b8b8946ee5436a0efaa6e72b8b8.jpg" alt="Trà sữa trân châu hoàng kim"></div><div class="card-body"><h3 class="card-title">Trà sữa trân châu hoàng kim</h3><p class="price">22.000 VND</p></div></div>
+                <div class="card"><div class="img-box"><img src="https://i.pinimg.com/1200x/0b/1e/33/0b1e33aacaeda61bcff8918b9d7a56cb.jpg" alt="Matcha latte sữa oatside"></div><div class="card-body"><h3 class="card-title">Matcha latte sữa oatside</h3><p class="price">25.000 VND</p></div></div>
+                <div class="card"><div class="img-box"><img src="https://i.pinimg.com/1200x/36/78/18/367818343e34c7810330a609f5235078.jpg" alt="Khoai môn latte kem béo"></div><div class="card-body"><h3 class="card-title">Khoai môn latte kem béo</h3><p class="price">28.000 VND</p></div></div>
+                <div class="card"><div class="img-box"><img src="https://i.pinimg.com/736x/9a/6f/a4/9a6fa4f30d01bdade6a9da1535e9ed8d.jpg" alt="Oreo đá xay"></div><div class="card-body"><h3 class="card-title">Oreo đá xay</h3><p class="price">25.000 VND</p></div></div>
+                <div class="card"><div class="img-box"><img src="https://i.pinimg.com/736x/a8/75/8c/a8758c19fbdd0e85b2fb95e7a7f75f7d.jpg" alt="Sinh tố bơ"></div><div class="card-body"><h3 class="card-title">Sinh tố bơ</h3><p class="price">25.000 VND</p></div></div>
+            </div>
+        </section>
+
+        <section id="order" class="order-form">
+            <h2 style="text-align:center; color:#dc143c; margin-bottom:30px;">💎 PHIẾU ĐẶT MÓN CHI TIẾT</h2>
+            <form>
+                <div class="form-group">
+                    <label>Họ và tên "Bro":</label>
+                    <input type="text" placeholder="Nhập tên khách hàng vip...">
+                </div>
+                <div class="form-group">
+                    <label>Số điện thoại:</label>
+                    <input type="tel" placeholder="Nhập số điện thoại để nhà hàng liên lạc...">
+                </div>
+                
+                <div class="form-group">
+                    <label>Chọn thực đơn (Tích chọn món và số lượng):</label>
+                    <div class="item-select-grid">
+    <div class="column-left">
+        <h4 style="color: #dc143c; margin-bottom: 15px; border-bottom: 1px dashed #ffb6c1; padding-bottom: 5px;">🍲 MÓN ĂN</h4>
+        <div class="select-item"><span><input type="checkbox"> Bún bò</span> <input type="number" value="0" min="0"></div>
+        <div class="select-item"><span><input type="checkbox"> Bánh xèo</span> <input type="number" value="0" min="0"></div>
+        <div class="select-item"><span><input type="checkbox"> Bánh canh cá lóc</span> <input type="number" value="0" min="0"></div>
+        <div class="select-item"><span><input type="checkbox"> Ramen</span> <input type="number" value="0" min="0"></div>
+        <div class="select-item"><span><input type="checkbox"> Udon bò hầm</span> <input type="number" value="0" min="0"></div>
+        <div class="select-item"><span><input type="checkbox"> Cơm tấm sườn bì chả</span> <input type="number" value="0" min="0"></div>
+    </div>
+
+    <div class="column-right">
+        <h4 style="color: #dc143c; margin-bottom: 15px; border-bottom: 1px dashed #ffb6c1; padding-bottom: 5px;">🍹 THỨC UỐNG</h4>
+        <div class="select-item"><span><input type="checkbox"> Trà tắc</span> <input type="number" value="0" min="0"></div>
+        <div class="select-item"><span><input type="checkbox"> Trà sữa trân châu hoàng kim</span> <input type="number" value="0" min="0"></div>
+        <div class="select-item"><span><input type="checkbox"> Matcha latte sữa oatside</span> <input type="number" value="0" min="0"></div>
+        <div class="select-item"><span><input type="checkbox"> Khoai môn latte kem béo</span> <input type="number" value="0" min="0"></div>
+        <div class="select-item"><span><input type="checkbox"> Oreo đá xay</span> <input type="number" value="0" min="0"></div>
+        <div class="select-item"><span><input type="checkbox"> Sinh tố bơ</span> <input type="number" value="0" min="0"></div>
+    </div>
+</div>
+
+                <div class="form-group">
+                    <label>Yêu cầu đặc biệt (Ghi chú):</label>
+                    <textarea rows="4" placeholder="Ví dụ: Bàn gần cửa sổ, không lấy hành..."></textarea>
+                </div>
+
+                <button type="button" class="btn-order" onclick="alert('Troll thoi ko có đou hehehe ❤️')">CHỐT ĐƠN NGAY</button>
+            </form>
+        </section>
+    </div>
+
+    <footer style="text-align: center; padding: 20px; color: #888;">
+        &copy; 2026 Made with ❤️ by Pro Class 12C8
+    </footer>
+
+</body>
+</html>
